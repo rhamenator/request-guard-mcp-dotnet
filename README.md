@@ -163,6 +163,13 @@ and point its site at the extracted or installed payload containing `web.config`
 identity read/execute permission to that directory. IIS owns the public binding; ANCM supplies a
 private dynamic loopback port, so do not set `MCP__HOST` or `MCP__PORT` for this topology.
 
+Keep the IIS host's Windows and .NET Framework security updates current before exposing it.
+This server targets .NET 10 and ASP.NET Core, so its application code is outside the classic
+ASP.NET path affected by [NemesIIS (CVE-2026-142748)](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748).
+An IIS host can still have affected classic ASP.NET endpoints. Also apply the applicable Windows
+update for [HTTP.sys CVE-2026-145705](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705).
+Verify both host updates where applicable; updating this MCP package alone does not patch IIS.
+
 Provide `AUTH_TOKENS`, `CACHE_SCOPE_HMAC_KEY`, allowed origins and optional backend credentials to
 the app-pool process using an administrator-controlled deployment secret mechanism. Never commit
 their values or put them in command-line arguments. The IIS worker and child executable have the
