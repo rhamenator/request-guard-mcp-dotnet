@@ -39,6 +39,9 @@ The installed payload also includes an ANCM V2 `web.config` for IIS 10 out-of-pr
 requires the matching .NET Hosting Bundle, Web Server and WebSocket Protocol features, a dedicated
 no-managed-code app pool, read/execute permission for its identity, and administrator-managed
 environment secrets. See the README's IIS section. IIS does not register a site during MSI install.
+Before exposing an IIS site, verify the host's applicable Windows and .NET Framework security
+updates, including the NemesIIS and HTTP.sys advisories linked in that section. The MSI does not
+update IIS or Windows.
 
 ## macOS Intel and Apple silicon
 
